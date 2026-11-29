@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>谷本 涼へのご相談 — 感想を送る</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ed;
+  --bg2:#ede8dd;
+  --card:#ffffff;
+  --card2:#fbf9f5;
+  --ink:#1a2a2e;
+  --ink2:#4a5a5e;
+  --ink3:#7a8a8d;
+  --line:#ddd6c8;
+  --line2:#e9e2d4;
+  --brand:#144e43;
+  --brand2:#1a6b5a;
+  --brand-ink:#ffffff;
+  --accent:#b7792b;
+  --accent-bg:#fdf3e0;
+  --chip:#eef3f1;
+  --selected:#144e43;
+  --selected-bg:#e6f0ec;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(20,60,50,.08), 0 2px 8px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11181a;
+    --bg2:#0d1213;
+    --card:#1c2527;
+    --card2:#232e30;
+    --ink:#eef2f0;
+    --ink2:#b8c4c1;
+    --ink3:#8a9a97;
+    --line:#334144;
+    --line2:#2a3638;
+    --brand:#2a9d84;
+    --brand2:#34b89c;
+    --brand-ink:#0a1f1a;
+    --accent:#e0a44a;
+    --accent-bg:#2e2413;
+    --chip:#243534;
+    --selected:#2a9d84;
+    --selected-bg:#1e3a33;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+button,[role="button"]{min-height:44px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 48px}
+
+/* Header */
+.hero{margin:0 -16px;padding:28px 20px 26px;background:var(--brand);color:#fff;position:relative;overflow:hidden}
+@media (prefers-color-scheme: dark){.hero{background:#17332c}}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:36px solid rgba(255,255,255,.06);pointer-events:none}
+.hero-office{font-size:12px;letter-spacing:.12em;font-weight:700;opacity:.85;text-transform:none}
+.hero h1{font-family:"Shippori Mincho",serif;font-size:28px;line-height:1.35;margin:10px 0 6px;font-weight:800;letter-spacing:.02em}
+.hero h1 small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:15px;font-weight:500;opacity:.92;margin-top:6px;letter-spacing:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.hero-meta span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.3}
+.hero-meta span i{font-style:normal;opacity:.9}
+
+/* Intro */
+.intro{padding:22px 2px 6px}
+.intro p{margin:0;color:var(--ink2);font-size:15px}
+.intro strong{color:var(--ink)}
+.steps{display:flex;gap:0;margin:18px 0 4px}
+.step{flex:1;text-align:center;position:relative;padding:0 4px}
+.step:not(:last-child)::after{content:"";position:absolute;top:16px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--line)}
+.step b{display:flex;width:32px;height:32px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:2px solid var(--line);align-items:center;justify-content:center;font-size:13px;position:relative;z-index:1}
+.step.done b{background:var(--brand);border-color:var(--brand);color:#fff}
+.step span{font-size:11.5px;color:var(--ink2);font-weight:700;line-height:1.4;display:block}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-top:16px}
+.card-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.qnum{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;margin-top:2px}
+@media (prefers-color-scheme: dark){.qnum{color:#fff}}
+.card-head h2{font-size:17px;line-height:1.45;margin:0;font-weight:800}
+.card-head p{margin:2px 0 0;font-size:13px;color:var(--ink2);line-height:1.6}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.options{grid-template-columns:1fr}}
+.opt{appearance:none;text-align:left;background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14.5px;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.5;min-height:52px;display:flex;align-items:center;gap:10px;transition:border-color .15s,background .15s}
+.opt::before{content:"";flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.opt[aria-pressed="true"]{border-color:var(--selected);background:var(--selected-bg)}
+.opt[aria-pressed="true"]::before{background:var(--selected);border-color:var(--selected);box-shadow:inset 0 0 0 4px var(--card)}
+.opt:focus-visible,.btn:focus-visible,.star:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Stars */
+.stars{display:flex;gap:6px;justify-content:center;padding:6px 0 2px}
+.star{appearance:none;background:none;border:none;font-size:40px;line-height:1;padding:6px 4px;cursor:pointer;color:#d8d0bd;min-width:48px;min-height:52px}
+.star.active{color:#e8a317}
+.star-label{text-align:center;font-size:13px;color:var(--ink2);font-weight:700;min-height:22px;margin-top:4px}
+
+/* Free text */
+textarea.free{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);padding:12px 14px;font:inherit;font-size:15px;line-height:1.7;resize:vertical;min-height:76px}
+textarea.free::placeholder{color:var(--ink3)}
+
+/* Generate */
+.generate-wrap{margin-top:20px}
+.btn{appearance:none;border:none;border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;text-decoration:none;line-height:1.3}
+.btn-primary{background:var(--brand);color:#fff;width:100%;box-shadow:0 8px 20px rgba(20,78,67,.25)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-secondary{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:14.5px;padding:12px 16px}
+.btn-line{background:#06c755;color:#fff;font-size:15px;padding:13px 18px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-row .btn{flex:1;min-width:140px}
+.hint{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:10px}
+
+/* Result */
+.result{display:none}
+.result.show{display:block}
+.result-box{width:100%;border:1.5px solid var(--brand);border-radius:14px;background:var(--selected-bg);color:var(--ink);padding:16px;font:inherit;font-size:15.5px;line-height:1.85;resize:vertical;min-height:170px}
+.char-count{text-align:right;font-size:12px;color:var(--ink3);margin-top:6px}
+.notice{background:var(--accent-bg);border-radius:12px;padding:13px 14px;font-size:13px;line-height:1.7;color:var(--ink2);margin-top:14px}
+.notice strong{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#1a2a2e;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-color-scheme: dark){.toast{background:#eef2f0;color:#12211d}}
+
+/* Footer */
+.privacy{margin-top:20px;padding:16px 4px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3);line-height:1.8}
+footer{margin-top:14px;text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.7;padding-bottom:8px}
+footer strong{color:var(--ink2)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-office">株式会社イークオリティ</div>
+    <h1>谷本 涼へのご相談
+      <small>ご相談ありがとうございました。感想をお聞かせください。</small>
+    </h1>
+    <div class="hero-meta" aria-label="担当者情報">
+      <span>教育資金</span>
+      <span>老後資金</span>
+      <span>資産運用</span>
+      <span>ライフプランニング</span>
+      <span>保険相談</span>
+      <span>家計の見直し</span>
+      <span>法人保険</span>
+    </div>
+  </header>
+
+  <div class="intro">
+    <p>3つの質問に<strong>タップで答えるだけ</strong>で、感想文の下書きができます。できた文章はご自身で確認・修正して、LINEなどで谷本へお送りください。所要時間は約1分です。</p>
+    <div class="steps" aria-hidden="true">
+      <div class="step" id="step1"><b>1</b><span>質問に答える</span></div>
+      <div class="step" id="step2"><b>2</b><span>感想文ができる</span></div>
+      <div class="step" id="step3"><b>3</b><span>LINEで送る</span></div>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <section class="card" aria-labelledby="q1title">
+    <div class="card-head">
+      <div class="qnum">1</div>
+      <div>
+        <h2 id="q1title">今回のご相談内容は？</h2>
+        <p>一番近いものを1つ選んでください</p>
+      </div>
+    </div>
+    <div class="options" data-group="q1">
+      <button type="button" class="opt" data-value="教育資金" aria-pressed="false">教育資金</button>
+      <button type="button" class="opt" data-value="老後資金" aria-pressed="false">老後資金</button>
+      <button type="button" class="opt" data-value="資産運用" aria-pressed="false">資産運用</button>
+      <button type="button" class="opt" data-value="ライフプランニング" aria-pressed="false">ライフプランニング</button>
+      <button type="button" class="opt" data-value="保険相談" aria-pressed="false">保険相談</button>
+      <button type="button" class="opt" data-value="家計の見直し" aria-pressed="false">家計の見直し</button>
+      <button type="button" class="opt" data-value="法人保険" aria-pressed="false">法人保険</button>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="card" aria-labelledby="q2title">
+    <div class="card-head">
+      <div class="qnum">2</div>
+      <div>
+        <h2 id="q2title">説明や対応はいかがでしたか？</h2>
+        <p>一番印象に残ったものを1つ選んでください</p>
+      </div>
+    </div>
+    <div class="options" data-group="q2">
+      <button type="button" class="opt" data-value="説明がとても分かりやすかった" aria-pressed="false">説明がとても分かりやすかった</button>
+      <button type="button" class="opt" data-value="親身に話を聞いてもらえた" aria-pressed="false">親身に話を聞いてもらえた</button>
+      <button type="button" class="opt" data-value="丁寧な対応で安心できた" aria-pressed="false">丁寧な対応で安心できた</button>
+      <button type="button" class="opt" data-value="押しつけがなく、自分のペースで考えられた" aria-pressed="false">押しつけがなく、自分のペースで考えられた</button>
+    </div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="card" aria-labelledby="q3title">
+    <div class="card-head">
+      <div class="qnum">3</div>
+      <div>
+        <h2 id="q3title">相談して、良かった点は？</h2>
+        <p>一番近いものを1つ選んでください</p>
+      </div>
+    </div>
+    <div class="options" data-group="q3">
+      <button type="button" class="opt" data-value="モヤモヤしていた不安が軽くなった" aria-pressed="false">モヤモヤしていた不安が軽くなった</button>
+      <button type="button" class="opt" data-value="選択肢や考え方が整理できた" aria-pressed="false">選択肢や考え方が整理できた</button>
+      <button type="button" class="opt" data-value="家計の見通しが立てやすくなった" aria-pressed="false">家計の見通しが立てやすくなった</button>
+      <button type="button" class="opt" data-value="次にやることが分かった" aria-pressed="false">次にやることが分かった</button>
+    </div>
+  </section>
+
+  <!-- Stars -->
+  <section class="card" aria-labelledby="startitle">
+    <div class="card-head">
+      <div class="qnum">★</div>
+      <div>
+        <h2 id="startitle">全体の満足度を教えてください</h2>
+        <p>星をタップしてください</p>
+      </div>
+    </div>
+    <div class="stars" role="radiogroup" aria-label="満足度">
+      <button type="button" class="star" data-star="1" role="radio" aria-checked="false" aria-label="星1">★</button>
+      <button type="button" class="star" data-star="2" role="radio" aria-checked="false" aria-label="星2">★</button>
+      <button type="button" class="star" data-star="3" role="radio" aria-checked="false" aria-label="星3">★</button>
+      <button type="button" class="star" data-star="4" role="radio" aria-checked="false" aria-label="星4">★</button>
+      <button type="button" class="star" data-star="5" role="radio" aria-checked="false" aria-label="星5">★</button>
+    </div>
+    <div class="star-label" id="starLabel">まだ選ばれていません</div>
+  </section>
+
+  <!-- Free -->
+  <section class="card" aria-labelledby="freetitle">
+    <div class="card-head">
+      <div class="qnum">✎</div>
+      <div>
+        <h2 id="freetitle">よければ、一言どうぞ <span style="font-size:12px;color:var(--ink3);font-weight:600">（任意）</span></h2>
+        <p>書いていただいた内容は、感想文の最後にそのまま入ります</p>
+      </div>
+    </div>
+    <textarea class="free" id="freeText" maxlength="120" placeholder="例：相談できる人がいて助かりました"></textarea>
+  </section>
+
+  <div class="generate-wrap">
+    <button type="button" class="btn btn-primary" id="generateBtn" disabled>感想文の下書きを作る</button>
+    <p class="hint" id="generateHint">質問1〜3と星評価を選ぶと、ボタンを押せます</p>
+  </div>
+
+  <!-- Result -->
+  <section class="card result" id="resultCard" aria-labelledby="resulttitle">
+    <div class="card-head">
+      <div class="qnum">✓</div>
+      <div>
+        <h2 id="resulttitle">感想文の下書きができました</h2>
+        <p>内容をご確認ください。気になる部分はそのまま書き換えられます。</p>
+      </div>
+    </div>
+    <textarea class="result-box" id="resultText"></textarea>
+    <div class="char-count"><span id="charCount">0</span> 文字</div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="rephraseBtn">↻ 言い換える</button>
+      <button type="button" class="btn btn-secondary" id="copyBtn">コピーする</button>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-line" id="lineBtn" href="#" target="_blank" rel="noopener">LINEで谷本 涼へ送る</a>
+    </div>
+    <div class="notice">
+      <strong>送り方：</strong>「LINEで送る」を押すと、感想文が入力された状態でLINEが開きます。送信前に内容をご確認ください。コピーして、普段のLINEトークに貼り付けても送れます。
+    </div>
+  </section>
+
+  <p class="privacy">プライバシーについて：このページでは、選んだ回答や入力した文章をサーバーに保存しません。文章の作成は、お使いのスマートフォン・パソコンの中だけで行われます。送信は、ご自身でLINEなどを操作したときのみ行われます。</p>
+
+  <footer>
+    運営：<strong>株式会社イークオリティ（担当 谷本涼）</strong><br>
+    教育資金・老後資金・資産運用・ライフプランニング・保険相談・家計の見直し・法人保険
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">コピーしました</div>
+
+<script>
+(function(){
+  var state = { q1:"", q2:"", q3:"", star:0, variant:0 };
+  var starWords = ["", "星1", "星2", "星3", "星4", "星5"];
+  var starLabels = ["まだ選ばれていません","星1 — 改善してほしい点がありました","星2 — もう少しでした","星3 — 普通でした","星4 — 良かったです","星5 — とても良かったです"];
+
+  // Option groups
+  document.querySelectorAll('.options').forEach(function(group){
+    var key = group.getAttribute('data-group');
+    group.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        group.querySelectorAll('.opt').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+        btn.setAttribute('aria-pressed','true');
+        state[key] = btn.getAttribute('data-value');
+        updateState();
+      });
+    });
+  });
+
+  // Stars
+  var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
+  var starLabel = document.getElementById('starLabel');
+  stars.forEach(function(s){
+    s.addEventListener('click', function(){
+      state.star = parseInt(s.getAttribute('data-star'),10);
+      paintStars();
+      updateState();
+    });
+  });
+  function paintStars(){
+    stars.forEach(function(s){
+      var v = parseInt(s.getAttribute('data-star'),10);
+      var on = v <= state.star;
+      s.classList.toggle('active', on);
+      s.setAttribute('aria-checked', v===state.star ? 'true' : 'false');
+    });
+    starLabel.textContent = starLabels[state.star];
+  }
+
+  var generateBtn = document.getElementById('generateBtn');
+  var generateHint = document.getElementById('generateHint');
+  function updateState(){
+    var ready = state.q1 && state.q2 && state.q3 && state.star>0;
+    generateBtn.disabled = !ready;
+    generateHint.textContent = ready ? "準備ができました。下のボタンを押してください" : "質問1〜3と星評価を選ぶと、ボタンを押せます";
+    document.getElementById('step1').classList.toggle('done', !!(state.q1&&state.q2&&state.q3));
+    document.getElementById('step2').classList.toggle('done', document.getElementById('resultCard').classList.contains('show'));
+  }
+
+  // Text generation — insurance-safe wording: no definitive/exaggerated claims,
+  // no product names, no returns/yields.
+  function buildText(variant){
+    var free = document.getElementById('freeText').value.trim();
+    var starPart = "（満足度：" + starWords[state.star] + "）";
+    var t = "";
+    if(variant===0){
+      t = "株式会社イークオリティの谷本涼に、" + state.q1 + "の相談をしました。\n"
+        + state.q2 + "点が印象に残りました。相談してみて、" + state.q3 + "と感じています。\n"
+        + "一方的に進められる感じがなく、こちらの状況を聞きながら一緒に考えてもらえたのがありがたかったです。"
+        + starPart;
+    } else if(variant===1){
+      t = "谷本涼（株式会社イークオリティ）に" + state.q1 + "について相談しました。\n"
+        + state.q2 + "ので、落ち着いて話ができました。相談後は、" + state.q3 + "と感じました。\n"
+        + "迷っている方は、まず話を聞いてもらうだけでも気持ちが整理されるかもしれません。"
+        + starPart;
+    } else {
+      t = state.q1 + "で谷本涼に相談しました。\n"
+        + state.q2 + "対応で、相談前よりも、" + state.q3 + "気がします。\n"
+        + "こうして相談できる方がいるのは心強いです。ありがとうございました。"
+        + starPart;
+    }
+    if(free){
+      // Strip trailing punctuation duplication simply, keep user's words as-is
+      t += "\n" + free;
+    }
+    return t;
+  }
+
+  var resultCard = document.getElementById('resultCard');
+  var resultText = document.getElementById('resultText');
+  var charCount = document.getElementById('charCount');
+  var lineBtn = document.getElementById('lineBtn');
+
+  function refreshResult(){
+    var t = buildText(state.variant);
+    resultText.value = t;
+    syncResult();
+  }
+  function syncResult(){
+    charCount.textContent = resultText.value.length;
+    lineBtn.href = "https://line.me/R/msg/text/?" + encodeURIComponent(resultText.value);
+  }
+  resultText.addEventListener('input', syncResult);
+
+  generateBtn.addEventListener('click', function(){
+    state.variant = 0;
+    refreshResult();
+    resultCard.classList.add('show');
+    document.getElementById('step2').classList.add('done');
+    document.getElementById('step3').classList.add('done');
+    resultCard.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  document.getElementById('rephraseBtn').addEventListener('click', function(){
+    state.variant = (state.variant + 1) % 3;
+    refreshResult();
+    showToast('言い換えました（' + (state.variant+1) + ' / 3）');
+  });
+
+  // Copy
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = resultText.value;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast('コピーしました'); }, function(){ fallbackCopy(); });
+    } else { fallbackCopy(); }
+    function fallbackCopy(){
+      resultText.focus(); resultText.select();
+      try{ document.execCommand('copy'); showToast('コピーしました'); }catch(e){ showToast('長押しでコピーしてください'); }
+    }
+  });
+
+  lineBtn.addEventListener('click', function(){ syncResult(); });
+})();
+</script>
+</body>
+</html>
